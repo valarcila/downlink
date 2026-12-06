@@ -1,13 +1,52 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* color */
   --color-ink-black: #101d2d;
   --color-deep-space-blue: #263b50;
   --color-slate-gray: #71899e;
   --color-platinum: #edf2f4;
   --color-tuscan-sun: #f4c95d;
 
+  /* typography */
   --font-sans: var(--font-space-grotesk);
+
+  --text-display: 3.75rem;
+  --text-display--line-height: 1.05;
+
+  --text-title: 2.5rem;
+  --text-title--line-height: 1.1;
+
+  --text-subtitle: 2rem;
+  --text-subtitle--line-height: 1.2;
+
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.3;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  /* spacing */
+  --spacing-section: 4rem;
+  --spacing-panel: 2rem;
+  --spacing-content: 1.5rem;
+  --spacing-medium: 1rem;
+  --spacing-small: 0.5rem;
+
+  /* container */
+  --container-content: 72rem;
+
+  /* border */
+  --radius-card: 0.25rem;
+
+  /* shadow */
+  --shadow-soft: 0 5px 5px rgb(0 0 0 / 0.1);
 }
 
 body {

@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
+:root {
+  --ink-black: #101d2d;
+  --deep-space-blue: #263b50;
+  --slate-gray: #71899e;
+  --platinum: #edf2f4;
+  --tuscan-sun: #f4c95d;
+
+  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme inline {
   /* color */
-  --color-ink-black: #101d2d;
-  --color-deep-space-blue: #263b50;
-  --color-slate-gray: #71899e;
-  --color-platinum: #edf2f4;
-  --color-tuscan-sun: #f4c95d;
+  --color-ink-black: var(--ink-black);
+  --color-deep-space-blue: var(--deep-space-blue);
+  --color-slate-gray: var(--slate-gray);
+  --color-platinum: var(--platinum);
+  --color-tuscan-sun: var(--tuscan-sun);
 
-  /* typography */
-  --font-sans: var(--font-space-grotesk);
+  /* tipografia */
+  --font-mono: var(--mono);
+  --font-sans: var(--sans);
 
   --text-display: 3.75rem;
   --text-display--line-height: 1.05;
@@ -32,7 +44,7 @@
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.4;
 
-  /* spacing */
+  /* espaciado */
   --spacing-section: 4rem;
   --spacing-panel: 2rem;
   --spacing-content: 1.5rem;
@@ -40,17 +52,17 @@
   --spacing-small: 0.5rem;
 
   /* container */
-  --container-content: 72rem;
+  --container-site: 72rem;
 
-  /* border */
+  /* borde */
   --radius-card: 0.25rem;
 
-  /* shadow */
+  /* sombra */
   --shadow-soft: 0 5px 5px rgb(0 0 0 / 0.1);
 }
 
 body {
-  background: var(--color-platinum);
-  color: var(--color-ink-black);
-  font-family: var(--font-sans);
+  background: var(--ink-black);
+  color: var(--platinum);
+  font-family: var(--sans);
 }

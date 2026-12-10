@@ -3,24 +3,22 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-// enlaces
+// secciones
 const links = [
     { name: "Home", href: "/" },
-    { name: "News", href: "/news" },
-    { name: "Launches", href: "/launches" },
-    { name: "Observatory", href: "/observatory" },
-    { name: "Favorites", href: "/favorites" }
+    { name: "News", href: "/news" }
 ]
 
-export default function Navigation() {
+export default function Nav() {
+    // usePathname() = hook, use client
     // obtener ruta actual
     const pathname = usePathname()
 
     return (
         <nav aria-label="navigation" className="flex flex-1 flex-wrap justify-center gap-1 text-label">
             {links.map(link => {
-                // marcar seccion si page o children
                 const current = pathname === link.href
+                // marcar seccion si page o children
                 const active = current || 
                     (link.href !== "/" && pathname.startsWith(`${link.href}/`))
 

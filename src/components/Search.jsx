@@ -16,6 +16,13 @@ export default function Search({ initial }) {
 
         if (loading) return
 
+        // texto vacio, volver a la lista inicial sin llamar a la api
+        if (!query.trim()) {
+            setNews(initial)
+            setError("")
+            return
+        }
+
         setLoading(true)
         setError("")
 

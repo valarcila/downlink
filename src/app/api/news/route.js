@@ -3,7 +3,7 @@ import { getNews } from "@/lib/news"
 import { searchSchema } from "@/lib/schema"
 
 export async function GET(request) {
-    // sacar text de /api/news?q=text, null si no hay q
+    // sacar text de /api/news?q=text, undefined si no hay q
     const { searchParams } = new URL(request.url)
     const query = searchParams.get("q") ?? undefined
 
@@ -19,11 +19,22 @@ export async function GET(request) {
     }
 
     try {
-        // busqueda la hace la api de nasa
-        const news = await getNews(validation.data)
+        const news = await getNews()
+
+        // sin q, devolver todas
+        if (validation.data === undefined) {
+            return NextResponse.json(news)
+        }
+
+        // con q, solo las que lo tienen en titulo o resumen
+        const text = validation.data.toLowerCase()
+        const results = news.filter(article =>
+            article.title.toLowerCase().includes(text) ||
+            article.description.toLowerCase().includes(text)
+        )
 
         // sin status, 200 por defecto
-        return NextResponse.json(news)
+        return NextResponse.json(results)
     } catch {
         // 502, fallo de la api externa
         return NextResponse.json(

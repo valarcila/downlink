@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server"
 import { getArticle } from "@/lib/news"
+import { slugSchema } from "@/lib/schema"
 
 export async function GET(request, { params }) {
     const { slug } = await params
+
+    // validar antes de llamar a api
+    if (!slugSchema.safeParse(slug).success) {
+            return NextResponse.json(
+                { error: "Invalid article id"},
+                { status: 400 }
+            )
+    }
 
     try {
         const article = await getArticle(slug)

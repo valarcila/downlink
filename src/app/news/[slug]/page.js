@@ -4,16 +4,11 @@ import { notFound } from "next/navigation"
 import { formatDate } from "@/lib/format"
 
 // seo
-export async function metadata({ params }) {
+export async function generateMetadata({ params }) {
     const { slug } = await params
     const article = await getArticle(slug)
 
-    if (!article) return { title: "Article not found" }
-
-    return {
-        title: article.title,
-        description: article.description
-    }
+    return { title: article?.title ?? "Article" }
 }
 
 export default async function ArticlePage({ params }) {

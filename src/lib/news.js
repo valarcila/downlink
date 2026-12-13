@@ -1,66 +1,50 @@
+import { toPlainText } from "./format"
+
 // noticias sector espacial
-const BASE_URL = "https://api.spaceflightnewsapi.net/v4"
+const BASE_URL = "https://www.nasa.gov/wp-json/wp/v2/press-release"
 
 // convertir articulo al formato
 export function normalizeArticle(article) {
-    // devolver null si no tiene id
-    if (!article?.id) return null
-
     return {
-        // string, ruta /news/[slug] recibe slug como string
-        slug: String(article.id),
-        title: article.title ?? "Untitled",
-        description: article.summary ?? "",
-        date: article.published_at ?? null,
-        source: article.news_site ?? "Unknown",
+        slug: article.slug,
+        title: toPlainText(article.title?.rendered ?? "") || "Untitled",
+        description: toPlainText(article.excerpt?.rendered ?? ""),
+        date: article.date ?? null,
+        source: "NASA",
         // enlace articulo
-        url: article.url ?? null,
-        image: article.image_url ?? null
+        url: article.link ?? null,
+        image: article._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? null
     }
 }
 
-export async function getNews() {
-    const params = new URLSearchParams({
-        limit: "24",
-        // -, ordenar de mas reciente a mas antiguo
-        ordering: "-published_at"
-    })
+async function fetchNews(filters) {
+    const params = new URLSearchParams(filters)
+
+    // pedir imagen destacada
+    params.set("_embed", "wp:featuredmedia")
 
     const response = await fetch(
-        `${BASE_URL}/articles/?${params}`, 
+        `${BASE_URL}?${params}`, 
         // sin cache, page dinamica
         { cache: "no-store" }
     )
 
     if (!response.ok) {
-        throw new Error(`Could not load news. HTTP ${response.status}`)
+        throw new Error(`Could not load NASA news. HTTP ${response.status}`)
     }
 
-    const data = await response.json()
+    return response.json()
+}
 
-    // lista viene dentro de results
-    const news = data?.results ?? []
+export async function getNews() {
+    const news = await fetchNews({ per_page: "24" })
 
-    // normalizar y quitar si no id
-    return news
-        .map(article => normalizeArticle(article))
-        .filter(article => article !== null)
+    return news.map(normalizeArticle)
 }
 
 export async function getArticle(slug) {
-    const response = await fetch(
-        `${BASE_URL}/articles/${slug}/`, 
-        { cache: "no-store" }
-    )
-
-    // 404, no existe
-    if (response.status === 404) return null
-
-    if (!response.ok) {
-        throw new Error(`Could not load article. HTTP ${response.status}`)
-    }
-
-    const article = await response.json()
+    const news = await fetchNews({ slug, per_page: "1" })
+    const article = news[0]
     
-    return normalizeArticle(article)
+    return article ? normalizeArticle(article) : null
 }

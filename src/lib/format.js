@@ -7,3 +7,12 @@ export function formatDate(date) {
         year: "numeric"
     })
 }
+
+export function toPlainText(text) {
+    return text
+        .replaceAll(/<[^>]*>/g, "")
+        .replaceAll("&#8217;", "'")
+        .replaceAll("&hellip;", "...")
+        .replaceAll("&amp;", "&")
+        .trim()
+}

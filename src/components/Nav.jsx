@@ -15,7 +15,7 @@ export default function Nav() {
     const pathname = usePathname()
 
     return (
-        <nav aria-label="navigation" className="flex flex-1 flex-wrap justify-center gap-1 text-label">
+        <nav aria-label="navigation" className="flex min-h-16 flex-wrap items-stretch justify-end gap-small text-label sm:justify-center">
             {links.map(link => {
                 const current = pathname === link.href
                 // marcar seccion si page o children
@@ -27,10 +27,10 @@ export default function Nav() {
                         key={link.href}
                         href={link.href}
                         aria-current={current ? "page" : undefined}
-                        className={`flex items-center border-b-2 px-3 py-small transition-colors md:h-16 md:py-0 ${
+                        className={`flex items-center border-b-2 px-small py-small transition-colors sm:px-medium ${
                             active 
                             ? "border-tuscan-sun font-medium text-platinum"
-                            : "border-transparent text-slate-gray hover:text-platinum"
+                            : "border-transparent text-muted hover:text-platinum"
                         }`}
                     >
                         {link.name}

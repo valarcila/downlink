@@ -1,11 +1,11 @@
-import Link from "next/link"
+import Brand from "./Brand"
 import Nav from "./Nav"
 
 export default function Header() {
     return (
-        <header className="bg-ink-black border-b border-deep-space-blue">
-            <div className="mx-auto flex max-w-site flex-col items-center gap-small px-content py-small md:h-16 md:flex-row md:py-0">
-                <Link href="/" className="text-xl font-semibold tracking-tight">downlink</Link>
+        <header className="sticky top-0 z-40 border-b border-deep-space-blue bg-ink-black/95 backdrop-blur">
+            <div className="mx-auto flex min-h-16 max-w-site items-center justify-between gap-x-medium px-medium sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-content">
+                <Brand />
                 <Nav />
             </div>
         </header>

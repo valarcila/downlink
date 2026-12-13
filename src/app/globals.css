@@ -19,6 +19,9 @@
   --color-platinum: var(--platinum);
   --color-tuscan-sun: var(--tuscan-sun);
 
+  --color-surface: color-mix(in oklab, var(--deep-space-blue) 45%, var(--ink-black));
+  --color-muted: color-mix(in oklab, var(--slate-gray) 80%, var(--platinum));
+
   /* tipografia */
   --font-mono: var(--mono);
   --font-sans: var(--sans);
@@ -52,7 +55,7 @@
   --spacing-small: 0.5rem;
 
   /* container */
-  --container-site: 72rem;
+  --container-site: 80rem;
 
   /* borde */
   --radius-card: 0.25rem;
@@ -65,4 +68,13 @@ body {
   background: var(--ink-black);
   color: var(--platinum);
   font-family: var(--sans);
+}
+
+html {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tuscan-sun);
+  outline-offset: 3px;
 }

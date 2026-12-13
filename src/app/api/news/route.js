@@ -1,43 +1,33 @@
 import { NextResponse } from "next/server"
 import { getNews } from "@/lib/news"
-import { search } from "@/lib/schema"
+import { searchSchema } from "@/lib/schema"
 
 export async function GET(request) {
-    // sacar text de /api/news?q=text
+    // sacar text de /api/news?q=text, null si no hay q
     const { searchParams } = new URL(request.url)
     const query = searchParams.get("q") ?? undefined
 
-    // permitir no q al cargar listado inicial
-    const validation = search.optional().safeParse(query)
+    // q es opcional, pero si viene no puede estar vacio
+    const validation = searchSchema.optional().safeParse(query)
 
-    // validar antes de llamar a api
+    // validar antes de llamar a la api externa
     if (!validation.success) {
-            return NextResponse.json(
-                { error: "Enter a search term."},
-                { status: 400 }
-            )
+        return NextResponse.json(
+            { error: "Enter a search term." },
+            { status: 400 }
+        )
     }
 
     try {
-        const news = await getNews()
+        // busqueda la hace la api de nasa
+        const news = await getNews(validation.data)
 
-        // si /api/news sin q, devolver listado inicial
-        if (validation.data === undefined) {
-            return NextResponse.json(news)
-        }
-
-        // buscar title y description 
-        const text = validation.data.toLowerCase()
-        const results = news.filter((article) => 
-            article.title.toLowerCase().includes(text) ||
-            article.description.toLowerCase().includes(text)
-        )
-
-        return NextResponse.json(results)
+        // sin status, 200 por defecto
+        return NextResponse.json(news)
     } catch {
+        // 502, fallo de la api externa
         return NextResponse.json(
-            { error: "Could not load news"},
-            // 502, fallo api externa
+            { error: "Could not load news." },
             { status: 502 }
         )
     }

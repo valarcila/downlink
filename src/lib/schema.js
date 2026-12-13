@@ -1,3 +1,4 @@
-import z from "zod"
+import { z } from "zod"
 
-export const search = z.string().trim().min(1)
+// texto, sin espacios sobrantes y al menos 1 caracter
+export const searchSchema = z.string().trim().min(1)

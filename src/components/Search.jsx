@@ -1,4 +1,4 @@
-// hook
+// client component, estado (useState) y eventos (onChange, onSubmit)
 "use client"
 
 import { useState } from "react"

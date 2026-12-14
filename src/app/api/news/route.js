@@ -19,22 +19,10 @@ export async function GET(request) {
     }
 
     try {
-        const news = await getNews()
-
-        // sin q, devolver todas
-        if (validation.data === undefined) {
-            return NextResponse.json(news)
-        }
-
-        // con q, solo las que lo tienen en titulo o resumen
-        const text = validation.data.toLowerCase()
-        const results = news.filter(article =>
-            article.title.toLowerCase().includes(text) ||
-            article.description.toLowerCase().includes(text)
-        )
+        const news = await getNews(validation.data)
 
         // sin status, 200 por defecto
-        return NextResponse.json(results)
+        return NextResponse.json(news)
     } catch {
         // 502, fallo de la api externa
         return NextResponse.json(

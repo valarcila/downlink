@@ -1,7 +1,8 @@
-import { getArticle } from "@/lib/news"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { formatDate } from "@/lib/format"
+import { getArticle } from "@/lib/news"
 
 // seo
 export async function generateMetadata({ params }) {
@@ -27,11 +28,15 @@ export default async function ArticlePage({ params }) {
                 </p>
                 <h1 className="mt-small text-title font-semibold">{article.title}</h1>
                 {article.image && (
-                    <img 
-                        src={article.image}
-                        alt=""
-                        className="mt-content h-96 w-full rounded-card object-cover"
-                    />
+                    <div className="relative mt-content h-96 w-full overflow-hidden rounded-card">
+                        <Image 
+                            src={article.image}
+                            alt={article.title}
+                            fill
+                            sizes="(min-width: 1280px) 1232px, 100vw"
+                            className="object-cover"
+                        />
+                    </div>
                 )}
                 <p className="mt-content text-body">{article.description}</p>
                 <div className="mt-panel flex flex-wrap gap-content">

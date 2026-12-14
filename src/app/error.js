@@ -1,6 +1,7 @@
+// client component, recibe retry y boton con onClick
 "use client"
 
-export default function ErrorPage({ reset }) {
+export default function ErrorPage({ retry }) {
     return (
         <main className="mx-auto max-w-site px-content py-section">
             <h1 className="text-title font-semibold">Signal lost</h1>
@@ -8,7 +9,8 @@ export default function ErrorPage({ reset }) {
                 Could not load the news right now. Please try again.
             </p>
             <button
-                onClick={() => reset()}
+                type="button"
+                onClick={retry}
                 className="mt-content border-b-2 border-tuscan-sun font-medium"
             >
                 Try again

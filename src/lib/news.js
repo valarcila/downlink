@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { toPlainText } from "./format"
 
 // noticias sector espacial
@@ -25,8 +26,8 @@ async function fetchNews(filters) {
 
     const response = await fetch(
         `${BASE_URL}?${params}`, 
-        // sin cache, page dinamica
-        { cache: "no-store" }
+        // reutilizar durante cinco min
+        { next: { revalidate: 300 } }
     )
 
     if (!response.ok) {
@@ -36,15 +37,22 @@ async function fetchNews(filters) {
     return response.json()
 }
 
-export async function getNews() {
-    const news = await fetchNews({ per_page: "24" })
+export async function getNews(search) {
+    const filters = { per_page: "24" }
+
+    if (search) filters.search = search
+
+    const news = await fetchNews(filters)
 
     return news.map(normalizeArticle)
 }
 
-export async function getArticle(slug) {
-    const news = await fetchNews({ slug, per_page: "1" })
+// news/[slug]/page.js
+async function loadArticle(slug) {
+    const news = await fetchNews({ slug: slug, per_page: "1" })
     const article = news[0]
     
     return article ? normalizeArticle(article) : null
 }
+
+export const getArticle = cache(loadArticle)

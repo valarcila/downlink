@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { formatDate } from "@/lib/format"
 
@@ -11,11 +12,15 @@ export default function Article({ article, featured = false }) {
         >
             <Link href={`/news/${article.slug}`} className="group block">
                 {article.image && (
-                    <img 
-                        src={article.image}
-                        alt=""
-                        className={`w-full object-cover ${featured ? "h-80" : "h-48"}`}
-                    />
+                    <div className={`relative w-full ${featured ? "h-80" : "h-48"}`}>
+                        <Image 
+                            src={article.image}
+                            alt={article.title}
+                            fill
+                            sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover"
+                        />
+                    </div>
                 )}
                 <div className="p-medium">
                     <p className="text-caption font-mono uppercase tracking-widest text-slate-gray">

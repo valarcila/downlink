@@ -18,7 +18,14 @@ export default function Footer() {
                 </nav>
                 <div>
                     <h2 className="font-mono text-caption uppercase tracking-widest text-muted">News source</h2>
-                    <a href="/api/news" className="mt-3 inline-block text-label hover:underline">NASA News API</a>
+                    <a 
+                        href="https://www.nasa.gov/wp-json/wp/v2/press-release"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-block text-label hover:underline"
+                    >
+                        NASA API (JSON)
+                    </a>
                 </div>
             </div>
             <div className="border-t border-deep-space-blue">

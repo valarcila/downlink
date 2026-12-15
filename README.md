@@ -6,7 +6,7 @@ downlink es una aplicación hecha con next.js que muestra las últimas notas de 
 
 ## Cómo probarlo
 
-Se debe ejecutar `npm install` y después `npm run dev` para iniciar la aplicación.
+Se debe ejecutar `npm install`, `npm run dev` para iniciar la aplicación y `npm run test:run` para ejecutar los tests con vitest.
 
 downlink se divide en tres partes:
 

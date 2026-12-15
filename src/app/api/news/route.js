@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
-import { getNews } from "@/lib/news"
-import { searchSchema } from "@/lib/schema"
+import { getNews } from "../../../lib/news"
+import { searchSchema } from "../../../lib/schema"
 
 export async function GET(request) {
     // sacar text de /api/news?q=text, undefined si no hay q

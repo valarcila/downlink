@@ -6,6 +6,8 @@ downlink es una aplicación hecha con next.js que muestra las últimas notas de 
 
 ## Cómo probarlo
 
+Producción: [downlink](https://downlink-blush.vercel.app/)
+
 Se debe ejecutar `npm install`, `npm run dev` para iniciar la aplicación y `npm run test:run` para ejecutar los tests con vitest.
 
 downlink se divide en tres partes:
@@ -21,8 +23,6 @@ downlink se divide en tres partes:
     Si el slug no existe, se llama a `notFound()` y aparece la página "No signal".
 
 Si falla la carga de datos, `error.js` muestra el mensaje "Signal lost" y un botón "Try again".
-
-Para probar la API, se abre `http://localhost:3000/api/news?q=mars`.
 
 ## Uso de IA
 
